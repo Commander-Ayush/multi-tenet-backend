@@ -53,4 +53,20 @@ public class Company {
     private boolean autoScheduleEnabled = true;
     private int busyThreshold = 3;
     private int fullThreshold = 6;
+
+    // ── Bakery / Storefront Extended Business Info ──
+    // Nullable so existing non-bakery tenants (e.g. security / lawn care)
+    // remain completely unaffected when Hibernate updates the schema.
+    private Boolean promoEnabled = true;
+
+    @Column(length = 500)
+    private String promoText;
+
+    private String instagram;
+    private String addressLine2;
+    private String weekdayHours;
+    private String weekendHours;
+    private String closedNote;
+    private Integer deliveryFee;
+    private Integer leadTimeHours;
 }

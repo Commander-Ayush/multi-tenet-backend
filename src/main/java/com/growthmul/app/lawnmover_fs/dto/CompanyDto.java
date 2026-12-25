@@ -21,7 +21,9 @@ public class CompanyDto {
         dto.city = c.getCity();
         dto.foundedYear = c.getFoundedYear();
         dto.yardsServed = c.getYardsServed();
-        dto.yearsExperience = Year.now().getValue() - c.getFoundedYear();
+        dto.yearsExperience = c.getFoundedYear() != null
+                ? Year.now().getValue() - c.getFoundedYear()
+                : c.getYearsExperience();
         dto.phone = c.getPhone();
         dto.email = c.getEmail();
         dto.aboutText = c.getAboutText();

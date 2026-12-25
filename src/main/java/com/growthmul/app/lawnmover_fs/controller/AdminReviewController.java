@@ -26,6 +26,12 @@ public class AdminReviewController {
         reviewService.approveReview(CurrentAdmin.companyId(), id);
     }
 
+    @PostMapping("/{id}/unapprove")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void unapprove(@PathVariable Long id) {
+        reviewService.unapproveReview(CurrentAdmin.companyId(), id);
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

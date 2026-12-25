@@ -80,6 +80,12 @@ public class ReviewService {
         reviewRepo.save(review);
     }
 
+    public void unapproveReview(Long companyId, Long reviewId) {
+        Review review = ownedOrThrow(companyId, reviewId);
+        review.setApproved(false);
+        reviewRepo.save(review);
+    }
+
     public void deleteReview(Long companyId, Long reviewId) {
         Review review = ownedOrThrow(companyId, reviewId);
         reviewRepo.delete(review);
