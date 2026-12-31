@@ -20,7 +20,7 @@ public class JwtService {
 
     public JwtService(
             @Value("${app.jwt.secret}") String secret,
-            @Value("${app.jwt.expiration-ms:86400000}") long expirationMs // default 24h
+            @Value("${app.jwt.expiration-ms:604800000}") long expirationMs // default 7 days
     ) {
         if (secret == null || secret.length() < 32) {
             throw new IllegalStateException(
